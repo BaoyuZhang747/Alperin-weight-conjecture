@@ -1,0 +1,140 @@
+Blockwise Alperin weight conjecture | Lean 4.33.1
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+lake build Oka Heights AWC
+Build completed successfully (6067 jobs).
+
+lake env lean --trust=0 --run Replay.lean
+Replaying 148192 dependencies and conclusions, including imported proofs.
+Axioms in the dependency set: [Quot.sound, Classical.choice, propext]
+The kernel accepted the replayed declarations.
+Kernel replay succeeded for AWC.alperin_weight_conjecture
+Kernel replay succeeded for AWC.blockwise
+
+lake env lean --trust=0 Audit.lean
+AWC checked 9335 declarations (6227 theorems including auxiliaries) in 597 modules with declarations.
+Oka checked 18429 declarations (14858 theorems including auxiliaries) in 609 modules with declarations.
+Heights checked 320 declarations (275 theorems including auxiliaries) in 17 modules with declarations.
+AWC.alperin_weight_conjecture.{u, v} : AWC.AlperinWeightConjecture
+AWC.blockwise.{u, v} (p : ℕ) [Fact (Nat.Prime p)] (k : Type v) [Field k] [IsAlgClosed k] [CharP k p] (G : Type u)
+  [Group G] [Finite G] (b : ↥(AWC.BlockCenter k G)) (hb : AWC.IsBlock b) : AWC.simpleCount ↑b = AWC.weightCount p b
+def AWC.AlperinWeightConjecture.{u, v} : Prop :=
+∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (k : Type v) [inst_1 : Field k] [IsAlgClosed k] [inst_3 : CharP k p] (G : Type u)
+  [inst_4 : Group G] [inst_5 : Finite G], AWC.Blockwise p k G
+def AWC.Blockwise.{u, v} : (p : ℕ) →
+  [Fact (Nat.Prime p)] → (k : Type v) → [inst : Field k] → [CharP k p] → (G : Type u) → [Group G] → [Finite G] → Prop :=
+fun p [Fact (Nat.Prime p)] k [Field k] [CharP k p] G [Group G] [Finite G] =>
+  ∀ (b : ↥(AWC.BlockCenter k G)), AWC.IsBlock b → AWC.simpleCount ↑b = AWC.weightCount p b
+'AWC.alperin_weight_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.blockwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.complexCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+AWC.blockwise_card.{u_1, u_2} {k : Type u_1} {G : Type u_2} [Field k] [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP k p] [IsAlgClosed k] (b : ↥(AWC.BlockCenter k G)) (hb : AWC.IsBlock b) :
+  Nat.card (AWC.BlockSimple b) = Nat.card (AWC.BlockWeight p b)
+AWC.blockwise_equiv.{u_1, u_2} {k : Type u_1} {G : Type u_2} [Field k] [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP k p] [IsAlgClosed k] (b : ↥(AWC.BlockCenter k G)) (hb : AWC.IsBlock b) :
+  Nonempty (AWC.BlockSimple b ≃ AWC.BlockWeight p b)
+'AWC.blockwise_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.blockwise_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.exists_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.IsBlock.simpleCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.finite_pClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.finite_selected_simples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.finite_selected_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexAnalytic.riemannExistenceTheoremEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OkaPort.exists_equivariant_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OkaPort.lift_equivariant_homeomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.MarkedEtale.markedCoverEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.FieldCover.lifted_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.FieldCover.profile_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.mem_profile_iff_monodromy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.chartComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.etaleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.blockwise_of_normal_sylow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.blockwise_of_chainIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.chainIdentity_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.HasMarkedCoverModels.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.alperin_of_tupleDivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.alperin_of_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.exists_elliptic_prime_power_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.exists_spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.marked_rank_compositum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Ramification.separable_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.choose_marked_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.CyclicIndex.geometric_cycle_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.exists_spherical_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.fixed_integral_etale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.exists_complex_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.HeightOne.local_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.MarkedConstruction.exists_with_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.MarkedConstruction.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.MarkedConstruction.differential_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ShiftPlace.ProjectionSystem.index_after_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.Family.connected_of_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.SpecializationInput.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Ramification.local_different_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Normalization.finite_of_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Infinity.lattice_dimension_with_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.section_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.pole_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.EllipticGeneric.twisted_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.EllipticFunction.chi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ConstantPlaces.constant_extension_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.HeightOne.monomial_det_sq_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.HeightOne.AbsoluteFrame.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.finrank_eq_finsum_local_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Normalization.chartDegree_pullDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.specialization_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.largeTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.gauss_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.gauss_prolongations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.zeroSections_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.invariants_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ShiftPlace.ProjectionSystem.twisted_dvr_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ShiftPlace.ProjectionSystem.exists_place_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.canonical_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.separable_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.tame_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.chi_elliptic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.chi_elliptic_form_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.EllipticX.LiftedDVR.marked_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.relative_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.gauss_zero_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.Prolongations.fixed_purely_inseparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ValuedExtension.Prolongations.inertia_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ShiftPlace.ProjectionSystem.twisted_marked_genus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.EllipticGeneric.split_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.generic_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.separable_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.gauss_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.power_genus_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.chartIndex_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.chartIndex_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.fieldEuler_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ShiftPlace.ProjectionSystem.descended_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ShiftPlace.ProjectionSystem.split_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.gauss_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Curve.marked_cover_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.EffectiveDescent.descend_of_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.MarkedOrbit.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.alperin_of_marked_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.exists_finite_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.ShiftPlace.ProjectionSystem.orbit_models_of_compositum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.twisted_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.full_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.pow_dvd_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.MarkedBaseChange.pow_dvd_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.spherical_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.marked_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.geometric_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.geometric_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.marked_base_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.geometric_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.marked_coordinate_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.LiftedFamily.profile_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.Geometric.EllipticCount.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.alperin_of_elliptic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.alperin_of_complex_count' depends on axioms: [propext, Classical.choice, Quot.sound]

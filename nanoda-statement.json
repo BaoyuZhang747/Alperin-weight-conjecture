@@ -1,0 +1,35 @@
+{
+  "export_file_path": "statement.ndjson",
+  "use_stdin": false,
+  "num_threads": 10,
+  "stack_size_bytes": 268435456,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "unsafe_permit_all_axioms": false,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "AWC.AlperinWeightConjecture",
+    "AWC.Blockwise",
+    "AWC.StatementAudit.PairForm",
+    "AWC.StatementAudit.conjecture_iff_pairs",
+    "AWC.StatementAudit.weight_orbits_finite",
+    "AWC.StatementAudit.restriction_action",
+    "AWC.pCore_eq_of_projective_simple",
+    "AWC.blockwise_iff_radical",
+    "AWC.SimpleClass.existsUnique"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "universes": true,
+    "proofs": false,
+    "width": 110
+  },
+  "print_success_message": true,
+  "unknown_pp_declar_hard_error": true,
+  "print_axioms": true
+}

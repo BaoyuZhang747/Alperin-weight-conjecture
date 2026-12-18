@@ -1,0 +1,124 @@
+Independent verification of the numerical blockwise Alperin weight conjecture
+
+Nanoda 0.4.31 checked 149605 declarations with no errors.
+The export includes the four named theorems and their transitive proof dependencies.
+Nanoda printed all four theorem statements. Only the following axioms were allowed.
+Classical.choice, Quot.sound, propext
+
+Command
+nanoda_bin config.json
+Exit code 0 with empty stderr
+Started 12/18/2026 16:14:37
+Finished 12/18/2026 16:17:15
+Elapsed 158 seconds
+
+Input and toolchain
+weights.ndjson   1985253587 bytes
+SHA-256          fc185a8dd9dbd8c71f67d5c6016719c70dc41eced704720b88f17b94c6399888
+config.json      ac40466f8a6f38905543f49d53ea019289a112b6e0c14d8de44dd2b4ad26af8e
+Alperin-Lean.zip ac348b9a42dbc3dc32965f8b11051d1823665d4a04f786cecd9d59684e0c48b1
+Lean 4.33.1      819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+mathlib          0df444a360eaa60ab8c11dca51a86af692955474
+lean4export      15f6055e299ad5b89345e533cc2192f4cc00f659, format 3.1.0
+Exporter SHA-256 0dd2b3835228d354f6ab635cbfd8f90a39d483f8b0789ffb6e8c270f2972aefd
+Nanoda           nanoda_bin.exe distributed with Lean 4.37.0 for Windows x86_64
+Checker SHA-256  ac14def6f26ff4d8a3e3ddae79f638bb8e92037658b73d68c1a6239db6c0c6e8
+
+Export command from the built Alperin project
+lake env lean4export AWC.WeightClasses -- AWC.alperin_weight_conjecture AWC.blockwise AWC.blockwise_card AWC.blockwise_equiv > weights.ndjson
+
+Checks on the verification setup
+The separate export of the two principal results matches the first 1984994348 bytes
+of weights.ndjson, with SHA-256 7d47aa262a6d10ceee825ecf74911b7e24e5960836e2ac6256f53e7043c069c9.
+A small positive control with Nat.add_comm and the three axioms passed.
+Forbidding propext on that control caused rejection. Substituting the theorem type
+for its proof term also caused rejection. The Alperin export was left unchanged.
+
+Nanoda output
+The printer hides proof bodies. The file contains the actual proof terms.
+
+def AWC.AlperinWeightConjecture.{u v} :
+  Sort 0 :=
+  forall (p : Nat) [inst._@.AWC.Statement.1446035804._hygCtx._hyg.29 : Fact (Nat.Prime p)] (k : Type v)
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.33 : Field.{v} k]
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.36 : IsAlgClosed.{v} k]
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.39 : CharP.{v} k p] (G : Type u)
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.44 : Group.{u} G]
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.47 : Finite.{u+1} G],
+  AWC.Blockwise.{u v} p k G
+
+def AWC.Blockwise.{u v} (p : Nat) :
+  forall [inst._@.AWC.Statement.1417367609._hygCtx._hyg.26 : Fact (Nat.Prime p)] (k : Type v)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.30 : Field.{v} k]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.33 : CharP.{v} k p] (G : Type u)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.38 : Group.{u} G]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.41 : Finite.{u+1} G],
+  Sort 0 :=
+  fun [inst._@.AWC.Statement.1417367609._hygCtx._hyg.26 : Fact (Nat.Prime p)] (k : Type v)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.30 : Field.{v} k]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.33 : CharP.{v} k p] (G : Type u)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.38 : Group.{u} G]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.41 : Finite.{u+1} G] =>
+  forall (b :
+      Subtype.{(max u v)+1}
+        (fun (x : MonoidAlgebra.{v u} k G) =>
+        Membership.mem.{max u v max u v} (AWC.BlockCenter.{u v} k G) x)),
+  AWC.IsBlock.{u v} b → Eq.{1} (AWC.simpleCount.{max u v} (Subtype.val.{max (u+1) (v+1)} b))
+    (AWC.weightCount.{u v} p b)
+
+theorem AWC.alperin_weight_conjecture.{u v} : AWC.AlperinWeightConjecture.{u v} := _
+
+theorem AWC.blockwise.{u v} (p : Nat) :
+  forall [inst._@.AWC.Alperin.2397124543._hygCtx._hyg.5 : Fact (Nat.Prime p)] (k : Type v)
+    [inst._@.AWC.Alperin.2397124543._hygCtx._hyg.9 : Field.{v} k]
+    [inst._@.AWC.Alperin.2397124543._hygCtx._hyg.12 : IsAlgClosed.{v} k]
+    [inst._@.AWC.Alperin.2397124543._hygCtx._hyg.15 : CharP.{v} k p] (G : Type u)
+    [inst._@.AWC.Alperin.2397124543._hygCtx._hyg.20 : Group.{u} G]
+    [inst._@.AWC.Alperin.2397124543._hygCtx._hyg.23 : Finite.{u+1} G]
+    (b :
+      Subtype.{(max u v)+1}
+        (fun (x : MonoidAlgebra.{v u} k G) =>
+        Membership.mem.{max u v max u v} (AWC.BlockCenter.{u v} k G) x)),
+  AWC.IsBlock.{u v} b → Eq.{1} (AWC.simpleCount.{max u v} (Subtype.val.{max (u+1) (v+1)} b))
+    (AWC.weightCount.{u v} p b) :=
+  _
+
+theorem AWC.blockwise_card.{u_1 u_2} :
+  forall {k : Type u_1} {G : Type u_2} [inst._@.AWC.WeightClasses.3809244970._hygCtx._hyg.4 : Field.{u_1} k]
+    [inst._@.AWC.WeightClasses.3809244970._hygCtx._hyg.7 : Group.{u_2} G]
+    [inst._@.AWC.WeightClasses.3809244970._hygCtx._hyg.10 : Finite.{u_2+1} G] (p : Nat)
+    [inst._@.AWC.WeightClasses.3809244970._hygCtx._hyg.16 : Fact (Nat.Prime p)]
+    [inst._@.AWC.WeightClasses.3809244970._hygCtx._hyg.19 : CharP.{u_1} k p]
+    [inst._@.AWC.WeightClasses.3809244970._hygCtx._hyg.23 : IsAlgClosed.{u_1} k]
+    (b :
+      Subtype.{(max u_1 u_2)+1}
+        (fun (x : MonoidAlgebra.{u_1 u_2} k G) =>
+        Membership.mem.{max u_1 u_2 max u_1 u_2} (AWC.BlockCenter.{u_2 u_1} k G) x)),
+  AWC.IsBlock.{u_2 u_1} b → Eq.{1} (Nat.card.{max u_2 u_1} (AWC.BlockSimple.{u_1 u_2} b))
+    (Nat.card.{max u_2 u_1} (AWC.BlockWeight.{u_1 u_2} p b)) :=
+  _
+
+theorem AWC.blockwise_equiv.{u_1 u_2} :
+  forall {k : Type u_1} {G : Type u_2} [inst._@.AWC.WeightClasses.1029590374._hygCtx._hyg.4 : Field.{u_1} k]
+    [inst._@.AWC.WeightClasses.1029590374._hygCtx._hyg.7 : Group.{u_2} G]
+    [inst._@.AWC.WeightClasses.1029590374._hygCtx._hyg.10 : Finite.{u_2+1} G] (p : Nat)
+    [inst._@.AWC.WeightClasses.1029590374._hygCtx._hyg.16 : Fact (Nat.Prime p)]
+    [inst._@.AWC.WeightClasses.1029590374._hygCtx._hyg.19 : CharP.{u_1} k p]
+    [inst._@.AWC.WeightClasses.1029590374._hygCtx._hyg.23 : IsAlgClosed.{u_1} k]
+    (b :
+      Subtype.{(max u_1 u_2)+1}
+        (fun (x : MonoidAlgebra.{u_1 u_2} k G) =>
+        Membership.mem.{max u_1 u_2 max u_1 u_2} (AWC.BlockCenter.{u_2 u_1} k G) x)),
+  AWC.IsBlock.{u_2 u_1} b → Nonempty.{max 1 (max (u_2+1) (u_1+1))}
+    (Equiv.{max (u_2+1) (u_1+1) max (u_2+1) (u_1+1)} (AWC.BlockSimple.{u_1 u_2} b)
+      (AWC.BlockWeight.{u_1 u_2} p b)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq.{1} a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq.{u} (Quot.mk.{u} r a) (Quot.mk.{u} r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty.{u} α → α
+
+Checked 149605 declarations with no errors

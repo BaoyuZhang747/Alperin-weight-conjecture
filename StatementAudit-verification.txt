@@ -1,0 +1,293 @@
+Statement equivalence for the numerical blockwise Alperin weight conjecture
+
+StatementAudit.lean SHA-256
+1be7d18c46fd90d2ddd33daa237c67d9abd5af7cc44c8f9cde2d311a9796ec78
+
+Comparison of the two statement exports
+lean4export StatementAudit -- AWC.AlperinWeightConjecture
+64854858 bytes, SHA-256 c7a6bcae43f05099e146c9c592757bae0bece70ffd73df0f6765f9f27fb519da
+lean4export AWC.WeightClasses -- AWC.AlperinWeightConjecture
+64854858 bytes, SHA-256 c7a6bcae43f05099e146c9c592757bae0bece70ffd73df0f6765f9f27fb519da
+The two exports of the statement are byte-for-byte identical.
+
+Lean 4.33.1 with --trust=0
+The two Alperin proof endpoints are absent from the imports.
+'AWC.StatementAudit.primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.StatementAudit.transport_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.StatementAudit.transport_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AWC.StatementAudit.PairForm.{u, v} : ℕ → (k : Type v) → [Field k] → (G : Type u) → [Group G] → [Finite G] → Prop :=
+fun p k [Field k] G [Group G] [Finite G] =>
+  ∀ (b : ↥(AWC.BlockCenter k G)),
+    AWC.StatementAudit.IndecomposableBlock b →
+      Nat.card (AWC.StatementAudit.Simples b) = Nat.card (AWC.StatementAudit.WeightOrbits p b)
+def AWC.StatementAudit.Related.{u, v} : {p : ℕ} →
+  {G : Type u} →
+    [inst : Group G] →
+      {k : Type v} →
+        [inst_1 : Field k] →
+          [inst_2 : Finite G] →
+            {b : ↥(AWC.BlockCenter k G)} → AWC.StatementAudit.Pair p b → AWC.StatementAudit.Pair p b → Prop :=
+fun {p} {G} [Group G] {k} [Field k] [Finite G] {b} x y =>
+  ∃ g,
+    ∃ (h : Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) ↑x.fst = ↑y.fst),
+      (AWC.SimpleClass.transport (AWC.StatementAudit.conjugator k g h)) ↑x.snd = ↑y.snd
+def AWC.StatementAudit.assigned.{u, v} : {p : ℕ} →
+  {G : Type u} →
+    [inst : Group G] →
+      {k : Type v} →
+        [inst_1 : Field k] →
+          [Finite G] →
+            ↥(AWC.BlockCenter k G) →
+              (Q : AWC.PSub p G) → AWC.SimpleClass (MonoidAlgebra k (AWC.NormalizerQuotient ↑Q)) → Prop :=
+fun {p} {G} [Group G] {k} [Field k] [Finite G] b Q s =>
+  ∃ v, AWC.StatementAudit.inflated Q s (AWC.StatementAudit.brauerTerms b Q) v ≠ 0
+AWC.StatementAudit.conjecture_iff_pairs.{u, v} :
+  AWC.AlperinWeightConjecture ↔
+    ∀ (p : ℕ) [Fact (Nat.Prime p)] (K : Type v) [inst : Field K] [IsAlgClosed K] [CharP K p] (H : Type u)
+      [inst_3 : Group H] [inst_4 : Finite H], AWC.StatementAudit.PairForm p K H
+'AWC.StatementAudit.conjecture_iff_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.StatementAudit.weight_orbits_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.StatementAudit.restriction_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.StatementAudit.assigned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.StatementAudit.card_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.SimpleClass.existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.pCore_eq_of_projective_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AWC.blockwise_iff_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Nanoda 0.4.31
+Command    nanoda_bin config.json
+Exit code 0 after 1.2793255 seconds
+Standard error was empty.
+SHA-256 for config.json
+e7b15f65ca7cb5ee22e673fd28cfcd15852c6fcf2d3e0581ccd187df2400e0c8
+
+Declaration inventory and proof export digest
+{
+  "file": "statement.ndjson",
+  "absent": [
+    "AWC.alperin_weight_conjecture",
+    "AWC.blockwise",
+    "AWC.blockwise_card",
+    "AWC.blockwise_equiv"
+  ],
+  "sha256": "0af94f05de668df08c303288b34443f4036c64bbdf46d6bbb99b7e99c6f263e1",
+  "bytes": 82203966,
+  "lines": 1549205,
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "targets": {
+    "AWC.SimpleClass.existsUnique": {
+      "record": 1207365,
+      "kind": "thm",
+      "typeIndex": 1110758,
+      "proofIndex": 1111917
+    },
+    "AWC.StatementAudit.conjecture_iff_pairs": {
+      "record": 1500763,
+      "kind": "thm",
+      "typeIndex": 1388631,
+      "proofIndex": 1388672
+    },
+    "AWC.StatementAudit.weight_orbits_finite": {
+      "record": 1501106,
+      "kind": "thm",
+      "typeIndex": 1388723,
+      "proofIndex": 1388997
+    },
+    "AWC.StatementAudit.restriction_action": {
+      "record": 1507197,
+      "kind": "thm",
+      "typeIndex": 1394449,
+      "proofIndex": 1394991
+    },
+    "AWC.pCore_eq_of_projective_simple": {
+      "record": 1546797,
+      "kind": "thm",
+      "typeIndex": 1432244,
+      "proofIndex": 1432288
+    },
+    "AWC.blockwise_iff_radical": {
+      "record": 1549205,
+      "kind": "thm",
+      "typeIndex": 1434490,
+      "proofIndex": 1434597
+    }
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "counts": {
+    "types": 498,
+    "ctors": 561,
+    "recs": 500,
+    "def": 4533,
+    "thm": 11049,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 2
+  },
+  "declarations": 17150
+}
+
+Nanoda output
+def AWC.AlperinWeightConjecture.{u v} :
+  Sort 0 :=
+  forall (p : Nat) [inst._@.AWC.Statement.1446035804._hygCtx._hyg.29 : Fact (Nat.Prime p)] (k : Type v)
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.33 : Field.{v} k]
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.36 : IsAlgClosed.{v} k]
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.39 : CharP.{v} k p] (G : Type u)
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.44 : Group.{u} G]
+    [inst._@.AWC.Statement.1446035804._hygCtx._hyg.47 : Finite.{u+1} G],
+  AWC.Blockwise.{u v} p k G
+
+def AWC.Blockwise.{u v} (p : Nat) :
+  forall [inst._@.AWC.Statement.1417367609._hygCtx._hyg.26 : Fact (Nat.Prime p)] (k : Type v)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.30 : Field.{v} k]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.33 : CharP.{v} k p] (G : Type u)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.38 : Group.{u} G]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.41 : Finite.{u+1} G],
+  Sort 0 :=
+  fun [inst._@.AWC.Statement.1417367609._hygCtx._hyg.26 : Fact (Nat.Prime p)] (k : Type v)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.30 : Field.{v} k]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.33 : CharP.{v} k p] (G : Type u)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.38 : Group.{u} G]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.41 : Finite.{u+1} G] =>
+  forall (b :
+      Subtype.{(max u v)+1}
+        (fun (x : MonoidAlgebra.{v u} k G) =>
+        Membership.mem.{max u v max u v} (AWC.BlockCenter.{u v} k G) x)),
+  AWC.IsBlock.{u v} b → Eq.{1} (AWC.simpleCount.{max u v} (Subtype.val.{max (u+1) (v+1)} b))
+    (AWC.weightCount.{u v} p b)
+
+def AWC.StatementAudit.PairForm.{u v} (p : Nat) (k : Type v) :
+  forall [inst._@.StatementAudit.3686423507._hygCtx._hyg.14 : Field.{v} k] (G : Type u)
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.38 : Group.{u} G]
+    [inst._@.AWC.Statement.1417367609._hygCtx._hyg.41 : Finite.{u+1} G],
+  Sort 0 :=
+  fun [inst._@.StatementAudit.3686423507._hygCtx._hyg.14 : Field.{v} k] (G : Type u)
+    [inst._@.StatementAudit.3686423507._hygCtx._hyg.18 : Group.{u} G]
+    [inst._@.StatementAudit.3686423507._hygCtx._hyg.21 : Finite.{u+1} G] =>
+  forall (b :
+      Subtype.{(max u v)+1}
+        (fun (x : MonoidAlgebra.{v u} k G) =>
+        Membership.mem.{max u v max u v} (AWC.BlockCenter.{u v} k G) x)),
+  AWC.StatementAudit.IndecomposableBlock.{u v} b → Eq.{1}
+    (Nat.card.{max v u} (AWC.StatementAudit.Simples.{u v} b))
+    (Nat.card.{max v u} (AWC.StatementAudit.WeightOrbits.{u v} p b))
+
+theorem AWC.StatementAudit.conjecture_iff_pairs.{u v} :
+  Iff AWC.AlperinWeightConjecture.{u v}
+    (forall (p : Nat) [inst._@.StatementAudit.2690834173._hygCtx._hyg.19 : Fact (Nat.Prime p)] (K : Type v)
+      [inst._@.StatementAudit.2690834173._hygCtx._hyg.23 : Field.{v} K]
+      [inst._@.StatementAudit.2690834173._hygCtx._hyg.26 : IsAlgClosed.{v} K]
+      [inst._@.StatementAudit.2690834173._hygCtx._hyg.29 : CharP.{v} K p] (H : Type u)
+      [inst._@.StatementAudit.2690834173._hygCtx._hyg.34 : Group.{u} H]
+      [inst._@.StatementAudit.2690834173._hygCtx._hyg.37 : Finite.{u+1} H],
+    AWC.StatementAudit.PairForm.{u v} p K H) :=
+  _
+
+theorem AWC.StatementAudit.weight_orbits_finite.{u v} :
+  forall {G : Type u} [inst._@.StatementAudit.1181645801._hygCtx._hyg.3 : Group.{u} G] {k : Type v}
+    [inst._@.StatementAudit.1181645801._hygCtx._hyg.7 : Field.{v} k]
+    [inst._@.StatementAudit.1181645801._hygCtx._hyg.10 : Finite.{u+1} G] {p : Nat}
+    [inst._@.StatementAudit.1181645801._hygCtx._hyg.16 : Fact (Nat.Prime p)]
+    [inst._@.StatementAudit.1181645801._hygCtx._hyg.19 : CharP.{v} k p]
+    (b :
+      Subtype.{(max u v)+1}
+        (fun (x : MonoidAlgebra.{v u} k G) =>
+        Membership.mem.{max u v max u v} (AWC.BlockCenter.{u v} k G) x)),
+  AWC.IsBlock.{u v} b → Finite.{max (v+1) (u+1)} (AWC.StatementAudit.WeightOrbits.{u v} p b) :=
+  _
+
+theorem AWC.StatementAudit.restriction_action.{u v} :
+  forall {p : Nat} {G : Type u} [inst._@.StatementAudit.646763224._hygCtx._hyg.6 : Group.{u} G] {k : Type v}
+    [inst._@.StatementAudit.646763224._hygCtx._hyg.10 : Field.{v} k]
+    [inst._@.StatementAudit.646763224._hygCtx._hyg.13 : Finite.{u+1} G]
+    [inst._@.StatementAudit.646763224._hygCtx._hyg.16 : Fact (Nat.Prime p)]
+    [inst._@.StatementAudit.646763224._hygCtx._hyg.19 : CharP.{v} k p]
+    (b :
+      Subtype.{(max u v)+1}
+        (fun (x : MonoidAlgebra.{v u} k G) => Membership.mem.{max u v max u v} (AWC.BlockCenter.{u v} k G) x))
+    (Q : AWC.PSub.{u} p G)
+    (s : AWC.SimpleClass.{max u v} (MonoidAlgebra.{v u} k (AWC.NormalizerQuotient.{u} (Subtype.val.{u+1} Q))))
+    (v : AWC.SimpleClass.V.{max u v} s),
+  Eq.{max (u+1) (v+1)}
+    (AWC.StatementAudit.inflated.{u v} Q s
+      (MonoidAlgebra.comapDomain.{v u u}
+        (DFunLike.coe.{u+1 u+1 u+1}
+          (Subgroup.subtype.{u} (Subgroup.normalizer.{u} (SetLike.coe.{u u} (Subtype.val.{u+1} Q))))) _
+        (Subtype.val.{max (u+1) (v+1)} b)) v)
+    (AWC.StatementAudit.inflated.{u v} Q s (AWC.StatementAudit.brauerTerms.{u v} b Q) v) :=
+  _
+
+theorem AWC.pCore_eq_of_projective_simple.{u v w} :
+  forall {G : Type u} [inst._@.StatementAudit.2371650390._hygCtx._hyg.3 : Group.{u} G] {p : Nat} {k : Type v}
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.10 : Field.{v} k]
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.13 : Finite.{u+1} G]
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.16 : Fact (Nat.Prime p)]
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.19 : CharP.{v} k p] (Q : AWC.PSub.{u} p G) (V : Type w)
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.27 : AddCommGroup.{w} V]
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.30 :
+      Module.{max u v w} (MonoidAlgebra.{v u} k (AWC.NormalizerQuotient.{u} (Subtype.val.{u+1} Q))) V]
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.41 :
+      IsSimpleModule.{max u v w} (MonoidAlgebra.{v u} k (AWC.NormalizerQuotient.{u} (Subtype.val.{u+1} Q))) V]
+    [inst._@.StatementAudit.2371650390._hygCtx._hyg.52 :
+      Module.Projective.{max u v w} (MonoidAlgebra.{v u} k (AWC.NormalizerQuotient.{u} (Subtype.val.{u+1} Q)))
+        V],
+  Eq.{u+1}
+    (AWC.pCore.{u} p
+      (Subtype.{u+1}
+        (fun (x : G) =>
+        Membership.mem.{u u} (Subgroup.normalizer.{u} (SetLike.coe.{u u} (Subtype.val.{u+1} Q))) x)))
+    (Subgroup.subgroupOf.{u} (Subtype.val.{u+1} Q)
+      (Subgroup.normalizer.{u} (SetLike.coe.{u u} (Subtype.val.{u+1} Q)))) :=
+  _
+
+theorem AWC.blockwise_iff_radical.{u v} :
+  forall {G : Type u} [inst._@.StatementAudit.3710537097._hygCtx._hyg.3 : Group.{u} G] {p : Nat} {k : Type v}
+    [inst._@.StatementAudit.3710537097._hygCtx._hyg.10 : Field.{v} k]
+    [inst._@.StatementAudit.3710537097._hygCtx._hyg.13 : Finite.{u+1} G]
+    [inst._@.StatementAudit.3710537097._hygCtx._hyg.16 : Fact (Nat.Prime p)]
+    [inst._@.StatementAudit.3710537097._hygCtx._hyg.19 : CharP.{v} k p],
+  Iff (AWC.Blockwise.{u v} p k G)
+    (forall (b :
+        Subtype.{(max u v)+1}
+          (fun (x : MonoidAlgebra.{v u} k G) =>
+          Membership.mem.{max u v max u v} (AWC.BlockCenter.{u v} k G) x)),
+    AWC.IsBlock.{u v} b → Eq.{1} (AWC.simpleCount.{max u v} (Subtype.val.{max (u+1) (v+1)} b))
+      (Finset.sum.{u 0}
+        (Finset.filter.{u} (fun (c : AWC.PClass.{u} p G) => AWC.RadicalClass.{u} c) Finset.univ.{u})
+        (fun (c : AWC.PClass.{u} p G) => AWC.weightSummand.{u v} b c))) :=
+  _
+
+theorem AWC.SimpleClass.existsUnique.{u v} :
+  forall {A : Type u} [inst._@.AWC.Simple.3000987675._hygCtx._hyg.3 : Ring.{u} A] (M : Type v)
+    [inst._@.AWC.Simple.3000987675._hygCtx._hyg.7 : AddCommGroup.{v} M]
+    [inst._@.AWC.Simple.3000987675._hygCtx._hyg.10 : Module.{u v} A M]
+    [inst._@.AWC.Simple.3000987675._hygCtx._hyg.14 : IsSimpleModule.{u v} A M],
+  ExistsUnique.{u+1}
+    (fun (c : AWC.SimpleClass.{u} A) =>
+    Nonempty.{max (u+1) (v+1)} (LinearEquiv.{u u v u} (RingHom.id.{u} A) M (AWC.SimpleClass.V.{u} c))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq.{1} a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq.{u} (Quot.mk.{u} r a) (Quot.mk.{u} r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty.{u} α → α
+
+Checked 17150 declarations with no errors
